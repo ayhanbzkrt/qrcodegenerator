@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI'Han Academy | QR Kod Oluşturucu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #764ba2;
+            --secondary-color: #667eea;
+            --text-muted: #a0aec0;
+            --footer-bg: #1a202c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+        }
+
+        /* Ana İçerik Alanı */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .qr-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 { color: #2d3748; margin-bottom: 1.5rem; font-weight: 700; }
+        
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2); }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        button:hover { background-color: #5a377d; transform: translateY(-2px); }
+
+        #qrcode {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        /* Footer Stilleri */
+        footer {
+            background-color: var(--footer-bg);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo i { color: #63b3ed; margin-right: 8px; }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .socials a {
+            color: white;
+            font-size: 1.4rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .socials a:hover {
+            color: #63b3ed;
+            transform: scale(1.2);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-content">
+    <div class="qr-container">
+        <h2>🔗 QR Kod Üretici</h2>
+        <input type="text" id="linkInput" placeholder="Linkinizi buraya yapıştırın..." />
+        <button onclick="generateQR()">Kodu Oluştur</button>
+        
+        <div id="qrcode"></div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+      <span class="footer-logo"><i class="fa-solid fa-atom"></i> AI'Han Academy</span>
+      <p style="color: var(--text-muted); margin-bottom: 20px;">Geleceği kodlayanların buluşma noktası.</p>
+
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/ayhanbozkurt/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/ayhanbzkrt" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+
+      <p style="margin-top: 30px; font-size: 0.8rem; opacity: 0.5;">
+        &copy; 2026 AI'Han Academy. Tüm hakları saklıdır. <br>
+        Designed for the next generation of Data Scientists.
+      </p>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+    function generateQR() {
+        const link = document.getElementById("linkInput").value;
+        const qrcodeDiv = document.getElementById("qrcode");
+
+        qrcodeDiv.innerHTML = "";
+
+        if (link.trim() !== "") {
+            new QRCode(qrcodeDiv, {
+                text: link,
+                width: 200,
+                height: 200,
+                colorDark : "#1a202c",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        } else {
+            alert("Lütfen geçerli bir link girin!");
+        }
+    }
+</script>
+
+</body>
+</html>
